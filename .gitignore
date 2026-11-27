@@ -1,0 +1,4 @@
+# Persistent runtime volumes (never commit live DB/Loki/Kafka/Grafana data)
+data/
+*.log
+.DS_Store
