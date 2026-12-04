@@ -1,7 +1,16 @@
 apiVersion: 1
 
+# Fixed UIDs let provisioned dashboards reference datasources reliably.
+# The delete block removes the earlier auto-UID copies once, so they are recreated with the UIDs below.
+deleteDatasources:
+  - name: Loki
+    orgId: 1
+  - name: PostgreSQL-AIOps
+    orgId: 1
+
 datasources:
   - name: Loki
+    uid: aiops-loki
     type: loki
     access: proxy
     url: http://loki:3100
@@ -9,6 +18,7 @@ datasources:
     editable: true
 
   - name: PostgreSQL-AIOps
+    uid: aiops-postgres
     type: postgres
     access: proxy
     url: postgres:5432
